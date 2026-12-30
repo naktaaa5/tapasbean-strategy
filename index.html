@@ -840,6 +840,25 @@ td:first-child{border-left:1px solid var(--soft)}
 .imgfx .bz{border-bottom:0}
 .imgfx .bia .w{box-shadow:none}
 .imgfx figure,.imgfx figure img,.imgfx .abs img,.imgfx #pack-gallery a,.imgfx #pack-gallery img{border:0;outline:0}
+/* 브랜드 영상 시안: PART Ⅰ 앞에 타파스빈 모션그래픽을 넣는다. 화면을 붙잡은 채 스크롤이 영상을 처음부터 끝까지 넘긴다. */
+.herofx .hfsec{display:block;min-height:0;padding:0;position:relative;background:#24140f}
+.herofx .hfstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 69% 52%,#513124,#251912 42%,#100e0c 89%)}
+.herofx .hfstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .8s}
+.herofx .hfstage.ready iframe{opacity:1}
+/* 알림창: 화면 위쪽 가운데 */
+.herofx .hfnote{position:absolute;left:50%;top:calc(var(--bar,52px) + 18px);transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:14px;max-width:min(92vw,760px);padding:12px 20px 12px 14px;border-radius:16px;background:rgba(251,251,248,.94);color:#141414;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);font-size:13.5px;line-height:1.55;letter-spacing:-.01em;word-break:keep-all}
+.herofx .hfnote b{flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;background:#dff000;border-radius:999px;padding:5px 10px}
+.herofx .hfnote span{min-width:0}
+.herofx .hfui{position:absolute;right:5%;bottom:5%;z-index:3;display:flex;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.herofx .hfui button{cursor:pointer;font:inherit;color:#fff0d2;background:rgba(36,16,0,.35);border:1px solid rgba(255,240,210,.55);border-radius:40px;padding:10px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.herofx .hfui button:hover{background:#fff0d2;color:#391d12}
+.herofx .hfline{position:absolute;left:5%;right:5%;bottom:calc(5% + 52px);height:1px;background:rgba(255,235,200,.3);z-index:3}
+.herofx .hfline i{display:block;height:2px;margin-top:-.5px;background:#ffde98;transform-origin:0 50%;transform:scaleX(0)}
+.herofx.hf-on .bar{background:transparent;color:#fff0d2;text-shadow:0 1px 6px #160900}
+@media (max-width:640px){
+  .herofx .hfnote{align-items:flex-start;font-size:12.5px;padding:12px 14px;gap:10px}
+  .herofx .hfui{left:5%;right:5%;justify-content:space-between}
+}
 .veil{position:relative;margin:28px 0;padding:58px 28px 30px;border:1.5px dashed currentColor;border-radius:14px;scroll-margin-top:110px;user-select:none;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,127,.07) 14px 28px)}.veil .vb{display:grid;gap:14px;filter:blur(3.5px);opacity:.55}.veil .vb i{display:block;height:12px;border-radius:6px;background:currentColor;opacity:.5}.veil .vl{position:absolute;top:16px;left:22px;padding:5px 12px;border-radius:999px;background:var(--ink,#1c1b19);color:var(--bg,#fff);font-size:13px;font-weight:800;letter-spacing:.01em}</style>
 </head>
 <body>
@@ -1242,16 +1261,6 @@ td:first-child{border-left:1px solid var(--soft)}
 <div class="stairw"><div class="capl">단계 → 고객에게 남기고 싶은 인식 → 가장 먼저 보여 줄 것</div><div class="stair" data-io style="--n:3"><div class="sp" style="--i:0"><span class="tag">첫 발견</span><q>“여기 카페인데 밥도 제대로 먹을 수 있어.”</q><small>한 접시의 실물과 가격</small></div><div class="sp" style="--i:1"><span class="tag">타파스빈만의 경험</span><q>“여긴 혼자 와도 이것저것 조금씩 먹을 수 있어.”</q><small>한 사람 몫으로 나온 요리와 실제 주문 금액</small></div><div class="sp" style="--i:2"><span class="tag">일상적인 선택</span><q>“지난번에 먹은 그 파스타, 오늘 또 먹을까?”</q><small>가까운 판매처와 배달앱에서 다시 찾을 수 있는 요리 이름</small></div></div></div>
 <p>타파스빈이 지향하는 자리는 <b>집 앞에 있으면 자주 가고 싶고, 집 앞에 없어도 한 번쯤 찾아가 보고 싶은 곳</b>입니다.</p>
 </div></div>
-<div class="sub"><h3>브랜드 영상 시안</h3><div class="body">
-<p>골목을 걷다 우연히 발견한 작은 매장. 메뉴판에는 익숙한 김치필라프 옆에 아란치니와 감바스가 있습니다. 이 요리들이 매장에서 준비되어 집에 있는 손님에게 도착하기까지, 타파스빈을 만나는 순간들을 짧은 모션그래픽에 담아 보았습니다.</p>
-<p>타파스빈이 이야기하는 <b>‘외식의 즐거움을 일상으로’</b>가 어떤 분위기와 장면으로 전해지는지 함께 봐 주시면 좋겠습니다.</p>
-<p class="note">브랜드의 분위기와 이야기 흐름을 함께 검토하기 위해 아주 러프하게 만든 초기 시안입니다. 영상 속 로고와 캐릭터, 메뉴와 패키지는 아직 확정되지 않았으며, 그래픽과 움직임, 장면 전환도 작업 중입니다.</p>
-</div></div>
-<div id="brand-motion" style="scroll-margin-top:90px;margin:1rem auto 3rem">
-<div style="position:relative;background:#5c2019;aspect-ratio:16/9;min-height:260px;overflow:hidden;border-radius:12px">
-<button type="button" style="position:absolute;inset:0;width:100%;color:#fff6df;background:#852a1c;cursor:pointer;border:none;font:inherit" onclick="this.disabled=true;this.textContent='모션그래픽을 불러오고 있습니다…';this.nextElementSibling.src='tapasbin-assets/motion.html'"><span style="display:block;font:italic 700 clamp(30px,6vw,80px) Georgia;margin-bottom:20px">Tapas for one.</span>▶　타파스빈 모션그래픽 재생</button>
-<iframe title="타파스빈 브랜드 모션그래픽 초기 시안" style="position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden" onload="if(!this.hasAttribute('src'))return;this.style.visibility='visible';this.previousElementSibling.hidden=true;const start=()=>{const play=this.contentDocument.getElementById('play');if(play?.dataset.active==='false')play.click();else if(!play?.dataset.active)requestAnimationFrame(start)};requestAnimationFrame(start)"></iframe></div>
-<div style="display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px;font-size:15px"><span>브랜드 모션그래픽　·　러프 시안　·　약 47초</span><a href="tapasbin-assets/motion.html" target="_blank" rel="noopener">새 창에서 보기 ↗</a><a href="#chapter-seven">7장으로 이동 ↓</a></div></div>
 </div></section>
 <div id="chapter-seven" style="scroll-margin-top:70px"></div>
 <section data-zone="light" data-name="07 타파스빈의 브랜드 경험"><div class="wrap"><header class="hd" data-io><span class="no">07</span><h2>타파스빈의 브랜드 경험</h2></header>
@@ -1846,6 +1855,64 @@ td:first-child{border-left:1px solid var(--soft)}
   window.addEventListener('load',function(){scenes.forEach(function(s){s.measure();s.done=false});go()});
   var hs=location.hash.slice(1);
   if(hs==='bi'||hs==='pack'||hs==='home')setTimeout(function(){var e=D.getElementById(hs==='pack'?'pack-gallery':hs);if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-H*.75)},500);
+})();
+</script>
+<script>
+/* 브랜드 영상 시안: PART Ⅰ 앞에 타파스빈 모션그래픽(hero-film.html)을 넣고, 위쪽에 「이미지는 초안」 알림창을 띄운다.
+   영상은 원래 자기 창의 스크롤로 넘어가는 물건이라, 이 구간을 붙잡은 동안 바깥 스크롤 진행을 안쪽 창 스크롤로 옮겨 준다. */
+(function(){
+  var D=document,first=D.querySelector('section.part');if(!first)return;
+  D.documentElement.classList.add('herofx');
+  var LEN=15; // 붙잡는 길이(화면 높이의 배수). 원본 영상은 27.5
+
+  var NOTE='이 기획서의 이미지와 영상은 브랜드의 방향을 전하기 위한 초안입니다. 실제 디자인은 방향을 확정한 뒤 새로 제작합니다.';
+  var cover=D.createElement('section');cover.className='hfsec';cover.setAttribute('data-zone','dark');cover.setAttribute('data-name','브랜드 영상');
+  first.parentNode.insertBefore(cover,first);
+  var stage=D.createElement('div');stage.className='hfstage';
+  var fr=D.createElement('iframe');fr.title='타파스빈 브랜드 모션그래픽';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
+  fr.src='hero-film.html?v=1&r=3';
+  var note=D.createElement('p');note.className='hfnote';note.innerHTML='<b>안내</b><span></span>';note.lastChild.textContent=NOTE;
+  var line=D.createElement('div');line.className='hfline';line.innerHTML='<i></i>';
+  var ui=D.createElement('div');ui.className='hfui';
+  ui.innerHTML='<button type="button" data-a="play">▶ 자동 재생</button><button type="button" data-a="skip">PART Ⅰ 바로 보기 ↓</button>';
+  stage.appendChild(fr);stage.appendChild(note);stage.appendChild(line);stage.appendChild(ui);cover.appendChild(stage);
+  var H=innerHeight,ready=false,playing=false,raf=0,last=0;
+  function size(){H=innerHeight;cover.style.height=(H*(1+LEN))+'px'}
+  function top(){return cover.getBoundingClientRect().top+scrollY}
+  function prog(){return Math.max(0,Math.min(1,(scrollY-top())/(H*LEN)))}
+  function apply(){
+    var p=prog(),r=cover.getBoundingClientRect();
+    D.documentElement.classList.toggle('hf-on',r.top<=0&&r.bottom>52);
+    line.firstChild.style.transform='scaleX('+p+')';
+    if(!ready)return;
+    try{var w=fr.contentWindow,R=w.document.documentElement.scrollHeight-w.innerHeight;w.scrollTo(0,p*R)}catch(e){}
+  }
+  fr.addEventListener('load',function(){
+    var w=fr.contentWindow,d=w.document;
+    var st=d.createElement('style');st.textContent='header,footer,#routes,#end button{display:none!important}';d.head.appendChild(st);
+    (function wait(){ // 그림을 다 풀어 장면을 차린 뒤에야 스크롤이 먹는다
+      if(d.querySelector('#street img')){ready=true;stage.classList.add('ready');apply();w.dispatchEvent(new w.Event('scroll'))}
+      else setTimeout(wait,120);
+    })();
+  });
+  function stop(){playing=false;cancelAnimationFrame(raf);ui.firstChild.textContent='▶ 자동 재생'}
+  function step(t){
+    var dt=last?Math.min((t-last)/1000,.05):1/60;last=t;
+    var end=top()+H*LEN,y=scrollY+H*LEN/47*dt; // 원본과 같은 47초
+    if(y>=end){scrollTo(0,end);stop();return}
+    scrollTo(0,y);raf=requestAnimationFrame(step);
+  }
+  ui.addEventListener('click',function(e){
+    var a=e.target.getAttribute('data-a');
+    if(a==='skip'){stop();scrollTo({top:top()+H*(LEN+1),behavior:'smooth'})}
+    if(a==='play'){if(playing){stop();return}
+      if(prog()>=.999)scrollTo(0,top());
+      playing=true;last=0;ui.firstChild.textContent='Ⅱ 멈춤';raf=requestAnimationFrame(step)}
+  });
+  ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,function(e){if(playing&&!(e.target&&ui.contains(e.target)))stop()},{passive:true})});
+  addEventListener('scroll',apply,{passive:true});
+  addEventListener('resize',function(){size();apply()});
+  size();apply();
 })();
 </script>
 <script>(function(){var q=document.querySelector('.abq');if(q)q.innerHTML='브런치빈과 타파스빈의 경험은<br>어떻게 다를까?'})();(function(){var h=location.hash.slice(1);if(h.indexOf('veil-'))return;function go(){var e=document.getElementById(h);if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-120)}window.addEventListener('load',function(){setTimeout(go,700);setTimeout(go,1600)})})();</script>
