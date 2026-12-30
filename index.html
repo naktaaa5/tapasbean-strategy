@@ -856,7 +856,7 @@ td:first-child{border-left:1px solid var(--soft)}
 .herofx .hfline i{display:block;height:2px;margin-top:-.5px;background:#ffde98;transform-origin:0 50%;transform:scaleX(0)}
 .herofx.hf-on .bar{background:transparent;color:#fff0d2;text-shadow:0 1px 6px #160900}
 @media (max-width:640px){
-  .herofx .hfnote{align-items:flex-start;font-size:12.5px;padding:12px 14px;gap:10px}
+  .herofx .hfnote{align-items:flex-start;width:max-content;font-size:12.5px;padding:12px 14px;gap:10px}
   .herofx .hfui{left:5%;right:5%;justify-content:space-between}
 }
 .cover .cvn{list-style:none;margin:44px 0 0;padding:20px 0 0;border-top:1px solid var(--soft);max-width:54em;display:grid;gap:9px;font-size:13.5px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all}.cover .cvn li{display:grid;grid-template-columns:6.2em 1fr;gap:14px}.cover .cvn b{font-weight:700}.cover .cvn span{color:var(--sub)}@media (max-width:640px){.cover .cvn{font-size:12.5px;margin-top:32px}.cover .cvn li{grid-template-columns:1fr;gap:1px}}.veil{position:relative;margin:28px 0;padding:58px 28px 30px;border:1.5px dashed currentColor;border-radius:14px;scroll-margin-top:110px;user-select:none;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,127,.07) 14px 28px)}.veil .vb{display:grid;gap:14px;filter:blur(3.5px);opacity:.55}.veil .vb i{display:block;height:12px;border-radius:6px;background:currentColor;opacity:.5}.veil .vl{position:absolute;top:16px;left:22px;padding:5px 12px;border-radius:999px;background:var(--ink,#1c1b19);color:var(--bg,#fff);font-size:13px;font-weight:800;letter-spacing:.01em}</style>
@@ -1858,14 +1858,14 @@ td:first-child{border-left:1px solid var(--soft)}
 (function(){
   var D=document,first=D.querySelector('section.part');if(!first)return;
   D.documentElement.classList.add('herofx');
-  var LEN=15; // 붙잡는 길이(화면 높이의 배수). 원본 영상은 27.5
+  var LEN=17,SEC=53.4; // 붙잡는 길이(화면 높이의 배수)와 자동 재생 시간(초). 매장 장면이 길어진 만큼 늘렸다
 
   var NOTE='본 기획서에 수록된 이미지와 영상은 브랜드의 방향성을 시각적으로 설명하기 위한 초기 시안입니다. 구체적인 디자인은 아직 확정되지 않았습니다.';
   var cover=D.createElement('section');cover.className='hfsec';cover.setAttribute('data-zone','dark');cover.setAttribute('data-name','브랜드 영상');
   first.parentNode.insertBefore(cover,first);
   var stage=D.createElement('div');stage.className='hfstage';
   var fr=D.createElement('iframe');fr.title='타파스빈 브랜드 모션그래픽';fr.tabIndex=-1;fr.setAttribute('aria-hidden','true');
-  fr.src='hero-film.html?v=1&r=3';
+  fr.src='hero-film.html?v=1&r=4';
   var note=D.createElement('p');note.className='hfnote';note.innerHTML='<b>안내</b><span></span>';note.lastChild.textContent=NOTE;
   var line=D.createElement('div');line.className='hfline';line.innerHTML='<i></i>';
   var ui=D.createElement('div');ui.className='hfui';
@@ -1893,7 +1893,7 @@ td:first-child{border-left:1px solid var(--soft)}
   function stop(){playing=false;cancelAnimationFrame(raf);ui.firstChild.textContent='▶ 자동 재생'}
   function step(t){
     var dt=last?Math.min((t-last)/1000,.05):1/60;last=t;
-    var end=top()+H*LEN,y=scrollY+H*LEN/47*dt; // 원본과 같은 47초
+    var end=top()+H*LEN,y=scrollY+H*LEN/SEC*dt;
     if(y>=end){scrollTo(0,end);stop();return}
     scrollTo(0,y);raf=requestAnimationFrame(step);
   }
@@ -1904,6 +1904,14 @@ td:first-child{border-left:1px solid var(--soft)}
       if(prog()>=.999)scrollTo(0,top());
       playing=true;last=0;ui.firstChild.textContent='Ⅱ 멈춤';raf=requestAnimationFrame(step)}
   });
+  // 안쪽 창은 스크롤을 가로채지 않게 막아 두었으므로, 매장 장면의 「우드/화이트」 버튼 누름만 옮겨 준다
+  function inner(e){
+    if(!ready||e.target!==stage)return null;
+    var b=fr.getBoundingClientRect(),n=fr.contentWindow.document.elementFromPoint(e.clientX-b.left,e.clientY-b.top);
+    return n&&n.closest('#pick button');
+  }
+  stage.addEventListener('click',function(e){var b=inner(e);if(b){stop();b.click()}});
+  stage.addEventListener('mousemove',function(e){stage.style.cursor=inner(e)?'pointer':''});
   ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,function(e){if(playing&&!(e.target&&ui.contains(e.target)))stop()},{passive:true})});
   addEventListener('scroll',apply,{passive:true});
   addEventListener('resize',function(){size();apply()});
